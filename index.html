@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garden Studio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="navbar" role="banner">
+        <div class="logo" aria-label="Garden Studio">
+            <div class="logo-badge" aria-hidden="true"></div>
+            Garden Studio
+        </div>
+        <div class="nav-buttons" role="toolbar" aria-label="Main toolbar">
+            <button class="btn" data-action="file:new" title="New (Ctrl+N)">New<span class="kbd">Ctrl+N</span></button>
+            <button class="btn" data-action="file:open" title="Open (Ctrl+O)">Open<span
+                    class="kbd">Ctrl+O</span></button>
+            <button class="btn" data-action="file:save" title="Save (Ctrl+S)">Save<span
+                    class="kbd">Ctrl+S</span></button>
+            <div class="divider" aria-hidden="true"></div>
+            <button class="btn" data-action="edit:undo" title="Undo (Ctrl+Z)">Undo<span
+                    class="kbd">Ctrl+Z</span></button>
+            <button class="btn" data-action="edit:redo" title="Redo (Ctrl+Y)">Redo<span
+                    class="kbd">Ctrl+Y</span></button>
+            <div class="divider" aria-hidden="true"></div>
+            <button class="btn" data-action="view:grid" aria-pressed="true" title="Toggle Grid">Grid</button>
+            <button class="btn" data-action="view:measure" title="Measure Tool">Measure</button>
+            <button class="btn brand" data-action="export:image" title="Export Image">Export</button>
+        </div>
+    </header>
+
+    <main class="main-area" role="main">
+        <aside class="left-panel panel-container" aria-label="Tools and Libraries">
+            <section class="group" aria-label="Draw Tools">
+                <h4>Draw</h4>
+                <div class="tool-grid" role="toolbar" aria-label="Geometry Tools">
+                    <button class="tool" data-action="tool:select" aria-pressed="true">Select<span>V</span></button>
+                    <button class="tool" data-action="tool:move">Move<span>M</span></button>
+                    <button class="tool" data-action="tool:spline">Spline<span>S</span></button>
+                    <button class="tool" data-action="tool:bed">Bed (Closed)<span>B</span></button>
+                    <button class="tool" data-action="tool:path">Path (Width)<span>P</span></button>
+                    <button class="tool" data-action="tool:deck">Deck (Extrude)<span>D</span></button>
+                </div>
+            </section>
+
+            <section class="group" aria-label="Edit Geometry">
+                <h4>Geometry</h4>
+                <div class="tool-grid">
+                    <button class="tool" data-action="geom:boolean:union">Union<span>Combine areas</span></button>
+                    <button class="tool" data-action="geom:boolean:subtract">Subtract<span>Cut from area</span></button>
+                    <button class="tool" data-action="geom:offset">Offset<span>Grow/Shrink</span></button>
+                    <button class="tool" data-action="geom:simplify">Simplify<span>Clean points</span></button>
+                </div>
+            </section>
+
+            <section class="group" aria-label="Plant Library">
+                <h4>Plants</h4>
+                <div class="searchbar">
+                    <input type="search" placeholder="Search plants..." aria-label="Search plants"
+                        data-action="plants:search">
+                </div>
+                <div class="pill-row" role="listbox" aria-label="Filters">
+                    <button class="pill" data-action="plants:filter" data-filter="sun-full">Full Sun</button>
+                    <button class="pill" data-action="plants:filter" data-filter="sun-part">Part Sun</button>
+                    <button class="pill" data-action="plants:filter" data-filter="shade">Shade</button>
+                    <button class="pill" data-action="plants:filter" data-filter="low-water">Low Water</button>
+                </div>
+                <div class="plant-list" role="list" aria-label="Plant results">
+                    <div class="plant-row" role="option" tabindex="0" data-action="plants:add" data-id="rose">
+                        <div class="swatch" style="background:#b84b5e"></div>
+                        <div>Rose 'Iceberg' <span class="meta">1.2m H · Full sun · Med water</span></div>
+                    </div>
+                    <div class="plant-row" role="option" tabindex="0" data-action="plants:add" data-id="autumn-sage">
+                        <div class="swatch" style="background:#e35b8f"></div>
+                        <div>Autumn Sage <span class="meta">0.9m H · Full sun · Low water</span></div>
+                    </div>
+                    <div class="plant-row" role="option" tabindex="0" data-action="plants:add" data-id="lavender">
+                        <div class="swatch" style="background:#7d8ac7"></div>
+                        <div>Lavender 'Hidcote' <span class="meta">0.6m H · Full sun · Low water</span></div>
+                    </div>
+                    <div class="plant-row" role="option" tabindex="0" data-action="plants:add" data-id="boxwood">
+                        <div class="swatch" style="background:#5c8a5f"></div>
+                        <div>Boxwood <span class="meta">1.0m H · Part shade · Med water</span></div>
+                    </div>
+                </div>
+            </section>
+        </aside>
+
+        <section class="scene-container" aria-label="3D Viewport" role="region">
+            <div class="hint">Tip: Hold <span class="kbd">Alt</span> to orbit · <span class="kbd">Shift</span> to pan ·
+                <span class="kbd">Scroll</span> to zoom</div>
+            <canvas id="gardenCanvas"></canvas>
+        </section>
+
+        <aside class="right-panel panel-container" aria-label="Properties and Materials">
+            <div class="panel" aria-label="Selection">
+                <h4>Selection</h4>
+                <div class="field"><label>Name</label><input type="text" value="Garden Bed A" data-action="prop:name">
+                </div>
+                <div class="field">
+                    <label>Layer/Tag</label>
+                    <select data-action="prop:tag">
+                        <option>Planting</option>
+                        <option>Hardscape</option>
+                        <option>Lighting</option>
+                        <option>Irrigation</option>
+                    </select>
+                </div>
+                <div class="inline-group">
+                    <button class="btn" data-action="select:group">Group</button>
+                    <button class="btn" data-action="select:ungroup">Ungroup</button>
+                    <button class="btn danger" data-action="select:delete">Delete</button>
+                </div>
+            </div>
+
+            <div class="panel" aria-label="Materials">
+                <h4>Materials & Textures</h4>
+                <div class="thumb-grid" role="listbox" aria-label="Material Presets">
+                    <button class="thumb" style="background-image:linear-gradient(45deg,#7aa06a,#6a915d)"
+                        aria-pressed="true" data-action="mat:apply" data-mat="grass"></button>
+                    <button class="thumb" style="background-image:linear-gradient(45deg,#6b4a2c,#9b6a3c)"
+                        data-action="mat:apply" data-mat="mulch"></button>
+                    <button class="thumb" style="background-image:linear-gradient(45deg,#c7c7c7,#999999)"
+                        data-action="mat:apply" data-mat="gravel"></button>
+                    <button class="thumb" style="background-image:linear-gradient(45deg,#8b5a2b,#b87d45)"
+                        data-action="mat:apply" data-mat="wood"></button>
+                    <button class="thumb" style="background-image:linear-gradient(45deg,#c2b280,#a89c6e)"
+                        data-action="mat:apply" data-mat="pavers"></button>
+                    <button class="thumb" style="background-image:linear-gradient(45deg,#8f8f8f,#5f5f5f)"
+                        data-action="mat:apply" data-mat="concrete"></button>
+                </div>
+                <div class="field"><label>Scale</label><input type="range" min="0.25" max="4" step="0.05" value="1"
+                        data-action="mat:scale"></div>
+                <div class="field"><label>Rotation</label><input type="range" min="0" max="360" step="1" value="0"
+                        data-action="mat:rotate"></div>
+            </div>
+
+            <div class="panel" aria-label="Plant Properties">
+                <h4>Plant Properties</h4>
+                <div class="field"><label>Species</label><input type="text" placeholder="e.g., Lavender 'Hidcote'"
+                        data-action="plant:species"></div>
+                <div class="field"><label>Spacing (m)</label><input type="number" step="0.1" min="0" value="0.6"
+                        data-action="plant:spacing"></div>
+                <div class="field"><label>Mature H (m)</label><input type="number" step="0.1" min="0" value="0.6"
+                        data-action="plant:height"></div>
+                <div class="field"><label>Mature W (m)</label><input type="number" step="0.1" min="0" value="0.8"
+                        data-action="plant:width"></div>
+            </div>
+        </aside>
+
+        <footer class="bottom-bar" role="contentinfo" aria-label="Timeline and Growth">
+            <div class="timeline-section">
+                <div class="timeline-controls">
+                    <div class="playback-controls">
+                        <button class="btn" data-action="time:play">Play</button>
+                        <button class="btn" data-action="time:pause">Pause</button>
+                        <button class="btn" data-action="time:reset">Reset</button>
+                    </div>
+                    <div class="season-weather-controls">
+                    
+                        <div class="control-group season-tabs" role="tablist" aria-label="Seasons">
+                            <button class="btn tab-btn" data-season="spring" role="tab">Spring</button>
+                            <button class="btn tab-btn active" data-season="summer" role="tab" aria-selected="true">Summer</button>
+                            <button class="btn tab-btn" data-season="fall" role="tab">Fall</button>
+                            <button class="btn tab-btn" data-season="winter" role="tab">Winter</button>
+                        </div>
+                    
+                        <div class="control-group weather-tabs" role="toolbar" aria-label="Weather">
+                            <button class="btn tab-btn active" data-weather="sunny" title="Sunny" aria-pressed="true">☀️</button>
+                            <button class="btn tab-btn" data-weather="cloudy" title="Cloudy">☁️</button>
+                            <button class="btn tab-btn" data-weather="rainy" title="Rainy">🌧️</button>
+                        </div>
+                    
+                    </div>
+                </div>
+                <div class="timeline-range">
+                    <span class="mark">Year 0</span>
+                    <input type="range" min="0" max="10" step="0.1" value="0" aria-label="Growth Year"
+                        data-action="time:scrub">
+                    <span class="mark">Year 10</span>
+                </div>
+            </div>
+            <div class="growth-controls">
+                <span class="key">Growth: Size</span>
+                <span class="key">Blooms</span>
+                <span class="key">Leaf On/Off</span>
+                <button class="btn brand" data-action="export:video">Export Fly-through</button>
+            </div>
+        </footer>
+    </main>
+
+    <div class="statusbar" role="status">
+        <strong>Status:</strong> <span class="muted" data-status>Ready</span>
+    </div>
+    <div class="toast" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/TransformControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/suncalc/1.8.0/suncalc.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
